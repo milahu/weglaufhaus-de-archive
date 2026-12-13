@@ -1,0 +1,313 @@
+/*
+Theme Name: Twentytwentyone Child
+description: >- 
+    Twentytwenty Child Theme for weglaufhaus
+Template: twentytwentyone
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Tags: light, responsive-layout, accessibility-ready
+Text Domain: twentytwentyone-child
+*/
+
+@font-face {
+  font-family: 'MetaPro';
+  src: url('MetaPro-Black.woff2') format('woff2');
+}
+
+:root {
+    --global--font-primary: var(--font-headings, 'MetaPro', sans-serif) ;
+    --branding--title--text-transform: none ;
+    --branding--title--font-size: var(--global--font-size-xxl);
+    --global--font-secondary: var(--font-base, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif);
+    --global--color-background: var(--global--color-white) ;
+    --global--font-size-base: 1rem;
+    --global--font-size-xl: 2rem;
+    --global--font-size-xxl: 3rem;
+    --global--font-size-xxxl: 5rem;
+    --heading--font-size-h3: 1.25rem;
+    --heading--font-size-h2: 1.7rem;
+    --footer--font-family:var(--global--font-secondary);
+    --footer--font-size: var(--global--font-size-base);
+    --global--color-red: #b43c2e;
+    --global--color-gray: #666;
+    --branding--logo--max-width: 500px;
+    --branding--logo--max-height: 150px;
+    --branding--logo--max-width-mobile:
+max-height: var(--branding--logo--max-height-mobile);
+    --entry-header--color: var(--global--color-gray);
+    --global--color-primary: var(--global--color-dark-gray);
+    --global--color-secondary: var(--global--color-gray);
+    --global--color-primary-hover: var(--global--color-primary);
+    --primary-nav--color-link: var(--global--color-primary);
+    --primary-nav--color-link-hover: var(--global--color-red);
+    --primary-nav--color-text: var(--global--color-primary);
+    --global--horizontal-border: 1px solid black;
+}
+
+h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
+    font-family: var(--global--font-secondary);
+    font-weight: bold;
+}
+
+
+
+/*@media screen and (min-width: 822px){
+    :root {
+        --responsive--alignwide-width: min(calc(100vw - 4 * var(--global--spacing-horizontal)), calc(800px + 30vw));
+    }
+}*/
+
+/* HEADER */
+
+.site-header {
+    padding-top: var(--global--spacing-vertical);
+    padding-bottom: 0;
+}
+
+.site-header > .site-logo {
+    border-bottom: none;
+    text-align: left;
+    padding-bottom: 0;
+}
+.site-logo .custom-logo {
+    margin-left: 0px;
+    width: 80vw;
+    max-width: 225px;
+    max-height: unset;
+}
+
+@media only screen and (max-width: 481px) {
+    .site-header.has-logo.has-title-and-tagline.has-menu .site-branding{
+        max-width: unset;
+    }
+    body:not(.primary-navigation-open) .site-header.has-logo.has-title-and-tagline .menu-button-container {
+        margin-top: unset;
+    }
+    .menu-button-container {
+        right: 1rem;
+        padding-bottom: 0;
+    }
+}
+@media only screen and (min-width: 482px) {
+    .site-header > .site-logo {
+        display: block;
+        width: 250px;
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+}
+.site-title {
+    font-size: var(--branding--title--font-size);
+    color: var(--global--color-gray);
+    font-variant-ligatures: none !important;
+}
+.site-title a {
+    text-decoration: none;
+}
+.site-title #stoeck {
+    color: var(--global--color-red);
+    margin-top: -1.2rem;
+    display: block;
+}
+
+.site-title a, .site-title a:visited {
+    color: var(--global--color-gray);
+}
+.site-description #untertitel {
+    display: block;
+}
+.has-background-white .site a:focus:not(.wp-block-button__link):not(.wp-block-file__button) {
+	background: unset;
+	color: unset;
+}
+
+/* Language Switcher */
+
+/*** Attention: After upgrade copy class-wp-globus-widget.php to plugins/wpglobus ***/
+
+.widgettitle {
+    display: none;
+}
+@media (max-width: 481px) {
+    .widget.widget_wpglobus {
+    margin: 0;
+    }
+    .select-styled select {
+    border: none;
+    padding: 0.8rem 1.3rem 0.8rem 0 ;
+    }
+    .widget_wpglobus .select-styled {
+    margin: 0;
+    }
+    .select-styled {
+    font-size: medium;
+    }
+    #site-navigation {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+    .widget_wpglobus .list {
+    margin-top: calc(var(--global--spacing-unit)/2);
+    }
+}
+@media only screen and (min-width: 482px){
+    .widget.widget_wpglobus {
+        position: fixed;
+        top: 20px;
+        right: 60px;
+        z-index: 10;
+    }
+    .select-styled select {
+        padding:  calc(var(--form--spacing-unit) - 0.2rem) var(--form--spacing-unit);
+    }
+    
+    .widget_wpglobus .list {
+    margin-top: calc(var(--global--spacing-unit)*1.8);
+    }
+}
+@media (max-width: 767px){
+    .widget.widget_wpglobus  {
+    top: 50px;
+    }
+}
+option.wpglobus-selector-link[selected] {
+    display: none;
+}
+.wpglobus-selector-link:first-child {
+  padding-right: 0;
+}
+.wpglobus-selector-link {
+  display: inline;
+  z-index: 1000;
+}
+.select-styled select {
+  height: 53px;
+  background: unset;
+    background-color: white;
+}
+.select-styled option {
+    cursor: pointer;
+    color: black;
+    background-color: white;
+}
+
+.widget.widget_wpglobus .list a {
+    display: inline;
+    text-decoration: none;
+}
+.widget.widget_wpglobus .list a span.code {
+  display: none;
+}
+.wpglobus-selector-link:first-child::After{
+    content:" /";
+}
+.primary-navigation a.wpglobus-selector-link {
+    font-family: var(--global--font-secondary);
+}
+
+/* Navigation */
+
+.primary-navigation{
+        border-bottom: var(--global--horizontal-border);
+        border-top: var(--global--horizontal-border);
+        width: 100%;
+    }
+@media only screen and (min-width: 482px) {
+    
+    .primary-navigation > div > .menu-wrapper {
+	justify-content: flex-end;
+    }
+}
+.primary-navigation .current-menu-item > a:first-child, .primary-navigation .current_page_item > a:first-child {
+    text-decoration-color: var(--primary-nav--color-link-hover);
+}
+.primary-navigation a:link, .primary-navigation a:visited {
+    color: var(--primary-nav--color-link);
+}
+.primary-navigation a:hover {
+    color: var(--primary-nav--color-link-hover);
+}
+.primary-navigation > div > .menu-wrapper .sub-menu-toggle {
+	width: unset;
+	padding: 0 12px 0 0;
+}
+
+/* Entry */
+
+.entry-header{
+    color: var(--global--color-gray);
+}
+.singular .entry-header {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+.single .site-main > article > .entry-footer {
+    border-top-width: 1px;
+    margin-bottom: calc(1 * var(--global--spacing-vertical));
+}
+.site-main > article > .entry-footer {
+    padding-bottom: calc(1 * var(--global--spacing-vertical));
+    padding-top: 0;
+}
+.site-main > * {
+    margin-top: calc(2 * var(--global--spacing-vertical));
+    margin-bottom: calc(1 * var(--global--spacing-vertical));
+}
+.site-main > article:first-child > header > h2.default-max-width,.site-main > article > .entry-content{
+    margin-top: var(--global--spacing-vertical);
+}
+.singular .entry-header {
+    padding-bottom: var(--global--spacing-vertical);
+}
+
+/* Footer */
+
+footer .widget-area {
+    margin-top: 0;
+}
+footer .widget-area .widget_block:first-child {
+    border-bottom: var(--global--horizontal-border);
+}
+@media only screen and (min-width: 652px) {
+
+    footer .widget-area .widget_block:first-child{
+        grid-column: 1 / 4;
+        text-align: center;
+    }
+	footer .widget-area {
+		grid-template-columns: repeat(3, 1fr);
+	}
+	.footer-navigation {
+        margin-top: var(--global--horizontal-spacing);
+        margin-bottom: 0;
+        border-top: var(--global--horizontal-border);
+    }
+}
+
+/* Twingle */
+
+[id^="twingle-public-embed"] {
+    margin-top: 0.4rem !important;
+}
+
+/* accessibility toolbar */
+
+#pojo-a11y-toolbar{
+    position: fixed;
+    top: 0.4rem !important;
+}
+.pojo-a11y-toolbar-title, li.pojo-a11y-toolbar-item a{
+    font-size: 1.2rem !important;
+}
+#pojo-a11y-toolbar a{
+    text-decoration: none !important;
+}
+.pojo-a11y-btn-negative-contrast {
+    display: none !important;
+}
+li.pojo-a11y-toolbar-item:hover a, li.pojo-a11y-toolbar-item:active a{
+    background-color: #b43c2e;
+    color: #fff !important;
+}
